@@ -1,4 +1,4 @@
-// Foreground and background colors sampled from On Kawara's date paintings
+// Date painting color variants
 const themes = [
   { fg: '#eeeff2', bg: '#19427e' },
   { fg: '#fefefe', bg: '#383838' },
