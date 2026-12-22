@@ -11,6 +11,6 @@
     "fetch": "node ./fetch.mjs"
   },
   "dependencies": {
-    "pug": "^3.0.2"
+    "pug": "^3.0.3"
   }
 }
