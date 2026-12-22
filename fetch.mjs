@@ -1,24 +1,36 @@
-// Copy a font release into the site. The version is read from the file name.
-// Releases: https://github.com/y-a-v-a/aan-arwok/releases
-// Usage: npm run fetch -- "/path/to/OnKawara-Regular-v0.7.0.otf"
+// Copy the latest font release from GitHub into the site.
+// Usage: npm run fetch
 import fs from 'node:fs/promises';
-import path from 'node:path';
 
+const LATEST_RELEASE = 'https://api.github.com/repos/y-a-v-a/aan-arwok/releases/latest';
 const VERSION_FILE = './font-version';
 const FONT_TARGET = './public/fonts/OnKawara-Regular';
 
-const source = process.argv[2] ?? '';
-const newVersion = path.basename(source).match(/-v?(\d+\.\d+\.\d+)\.otf$/)?.[1];
-if (!newVersion) {
-  console.error('Usage: npm run fetch -- <path to OnKawara-Regular-vX.Y.Z.otf>');
-  process.exit(1);
+async function get(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${url} responded with ${response.status}`);
+  }
+  return response;
 }
 
-const version = (await fs.readFile(VERSION_FILE, 'utf8')).trim();
+const release = await (await get(LATEST_RELEASE)).json();
+const latest = release.tag_name.replace(/^v/, '');
+const current = (await fs.readFile(VERSION_FILE, 'utf8')).trim();
 
-// The versioned file is used by the site, the other one is a stable url
-await fs.copyFile(source, `${FONT_TARGET}-${newVersion}.otf`);
-await fs.copyFile(source, `${FONT_TARGET}.otf`);
-await fs.writeFile(VERSION_FILE, newVersion);
+if (latest === current) {
+  console.log(`Font is up to date (${current})`);
+} else {
+  const asset = release.assets.find(({ name }) => name.endsWith('.otf'));
+  if (!asset) {
+    throw new Error(`Release ${release.tag_name} has no .otf file`);
+  }
+  const font = Buffer.from(await (await get(asset.browser_download_url)).arrayBuffer());
 
-console.log(`Font updated from ${version} to ${newVersion}`);
+  // The versioned file is used by the site, the other one is a stable url
+  await fs.writeFile(`${FONT_TARGET}-${latest}.otf`, font);
+  await fs.writeFile(`${FONT_TARGET}.otf`, font);
+  await fs.writeFile(VERSION_FILE, latest);
+
+  console.log(`Font updated from ${current} to ${latest}`);
+}
