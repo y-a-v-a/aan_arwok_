@@ -1,16 +1,20 @@
 doctype html
-html(lang='en-US')
+html(lang='en')
   head
     meta(charset='utf-8')
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    meta(name='description' content="Aan Arwok, an open source font face based on On Kawara's Today series")
+    meta(name='theme-color' content=theme.bg)
+    title
+      block title
+        | Aan Arwok
     style.
       @font-face {
         font-family: AanArwok;
         src: url("/fonts/OnKawara-Regular-#{fontVersion}.otf") format("opentype");
+        font-display: swap;
       }
-      body, a, a:visited, a:active { color: !{theme.fg}; }
-      body { background-color: !{theme.bg}; }
-      a:hover { color: #aaa; }
-  body(class='with-on-kawara-font')
+      :root { --fg: #{theme.fg}; --bg: #{theme.bg}; }
+    link(rel='stylesheet' href='/stylesheets/style.css')
+  body
     block content
