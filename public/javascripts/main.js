@@ -9,6 +9,5 @@ const today = new Date().toLocaleDateString(locale, {
 });
 
 const heading = document.getElementById('today-series');
-// The font has no accented letters, so 'déc.' becomes 'dec.'
-heading.textContent = today.normalize('NFD').replace(/[\s\p{Mn}]/gu, '');
+heading.textContent = today.replace(/\s/g, '');
 heading.lang = locale ?? navigator.language;
