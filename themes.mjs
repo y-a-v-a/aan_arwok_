@@ -105,7 +105,7 @@ const themes = {
   },
 };
 
-export default function getThemeData() {
+export default function getRandomTheme() {
   var entries = Object.keys(themes);
   var index = Math.floor(Math.random() * entries.length);
   var propertyName = entries[index];

@@ -7,7 +7,7 @@
     "email": "vebruijn@gmail.com"
   },
   "scripts": {
-    "build": "DEBUG=aan_arwok_ node ./index.mjs",
+    "build": "node ./index.mjs",
     "fetch": "DEBUG=fetch node ./fetch.js"
   },
   "dependencies": {
