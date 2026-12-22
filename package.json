@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "node ./index.mjs",
-    "fetch": "DEBUG=fetch node ./fetch.js"
+    "fetch": "node ./fetch.mjs"
   },
   "dependencies": {
     "body-parser": "~1.19.2",
