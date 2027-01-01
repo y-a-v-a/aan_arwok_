@@ -12,6 +12,15 @@ I can't recall the first time I had an encounter with an Today series painting f
 
 Every page is a stack of window high sections. Their colors are drawn at random from `themes.mjs` at build time, and all of them are sampled from Date Paintings, also the white of the museum wall. The date of the painting on that wall is set in `views/index.pug`.
 
+## Specimens
+
+`docs` has seven specimen posters of 2160 × 2700 pixels, each after a series of On Kawara. They are drawn from the outlines of the font by `specimens/draw.mjs`, which needs two packages that the website doesn't:
+
+```
+npm i --no-save opentype.js playwright && npx playwright install chromium
+node specimens/draw.mjs
+```
+
 ## License
 
 copyright 2018-2021 Vincent Bruijn <vebruijn@gmail.com> • y-a-v-a.org • Yet Another Visual Artist
