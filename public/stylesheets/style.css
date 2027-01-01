@@ -282,22 +282,32 @@ a:hover {
   white-space: nowrap;
 }
 
+/* a label of white board, in plain type */
 .plate {
   /* above the shadow of the painting */
   position: relative;
-  max-width: 300px;
-  padding: 18px 20px 20px;
-  font-size: 14px;
-  line-height: 1.45;
+  max-width: 272px;
+  padding: 20px 22px 24px;
+  font-size: 13px;
+  line-height: 1.5;
   background-color: #fefefe;
   box-shadow:
-    0 1px 1px rgb(0 0 0 / 0.3),
-    0 3px 5px rgb(0 0 0 / 0.16);
+    inset 0 -1px 0 rgb(0 0 0 / 0.08),
+    0 2px 0 color-mix(in srgb, #fefefe 78%, #000),
+    0 3px 2px rgb(0 0 0 / 0.28),
+    0 6px 8px rgb(0 0 0 / 0.14);
 }
 
 .plate h2 {
-  margin-bottom: 6px;
-  font-size: 22px;
+  margin-bottom: 2px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.plate p + p {
+  margin-top: 1.3em;
 }
 
 /* Home: characters */
@@ -366,7 +376,7 @@ a:hover {
   }
 
   .hanging {
-    grid-template-columns: auto 300px;
+    grid-template-columns: auto 272px;
   }
 
   .wall {
