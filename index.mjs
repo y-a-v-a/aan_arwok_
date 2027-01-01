@@ -20,8 +20,11 @@ async function renderViews() {
 
   await Promise.all(
     views.map(async (view) => {
+      const palette = getPalette();
+      const firstRoom = view === 'index.pug' ? palette.entrance : palette.rooms[0];
       const html = pug.renderFile(path.join(VIEWS_DIR, view), {
-        ...getPalette(),
+        ...palette,
+        barColor: firstRoom.bg,
         fontVersion,
       });
       const target = path.join(DIST_DIR, view.replace('.pug', '.html'));
