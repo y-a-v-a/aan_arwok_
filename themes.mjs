@@ -28,6 +28,60 @@ const themes = [
   { fg: '#e8e7e4', bg: '#3f4625' },
 ];
 
-export default function getRandomTheme() {
-  return themes[Math.floor(Math.random() * themes.length)];
+// WCAG AA for body text
+const READABLE = 4.5;
+
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+function luminance(hex) {
+  const [r, g, b] = channels(hex)
+    .map((value) => value / 255)
+    .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+// The lettering is always lighter than the ground
+const contrast = ({ fg, bg }) => (luminance(fg) + 0.05) / (luminance(bg) + 0.05);
+
+function distance(a, b) {
+  const other = channels(b.bg);
+  return Math.hypot(...channels(a.bg).map((value, i) => value - other[i]));
+}
+
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+// A theme that is new to the page and stands out from its neighbor
+function pickNext(candidates, chosen) {
+  const neighbor = chosen.at(-1);
+  const unused = candidates.filter((theme) => chosen.every((other) => distance(theme, other) > 45));
+  const contrasting = unused.filter((theme) => distance(theme, neighbor) > 110);
+  if (contrasting.length) {
+    return pick(contrasting);
+  }
+  return unused.reduce((a, b) => (distance(b, neighbor) > distance(a, neighbor) ? b : a));
+}
+
+/**
+ * All colors of one page:
+ * - entrance: the date painting that fills the first window, in any color
+ * - rooms: the sections after it, only in colors that keep small text readable
+ * - wall: the white of the lettering as a museum wall, with the ground as text color
+ * - painting: the painting on that wall, in any color
+ */
+export default function getPalette(roomCount = 5) {
+  const entrance = pick(themes);
+  const readable = themes.filter((theme) => contrast(theme) >= READABLE);
+  const chosen = [entrance];
+  while (chosen.length <= roomCount) {
+    chosen.push(pickNext(readable, chosen));
+  }
+
+  const darkest = pick(themes.filter((theme) => contrast(theme) > 12));
+
+  return {
+    entrance,
+    rooms: chosen.slice(1),
+    wall: { fg: darkest.bg, bg: darkest.fg },
+    painting: pickNext(themes, [entrance]),
+  };
 }

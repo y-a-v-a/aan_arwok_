@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import pug from 'pug';
-import getRandomTheme from './themes.mjs';
+import getPalette from './themes.mjs';
 
 const DIST_DIR = './dist';
 const VIEWS_DIR = './views';
@@ -21,7 +21,7 @@ async function renderViews() {
   await Promise.all(
     views.map(async (view) => {
       const html = pug.renderFile(path.join(VIEWS_DIR, view), {
-        theme: getRandomTheme(),
+        ...getPalette(),
         fontVersion,
       });
       const target = path.join(DIST_DIR, view.replace('.pug', '.html'));
