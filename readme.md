@@ -14,7 +14,7 @@ Every page is a stack of window high sections. Their colors are drawn at random 
 
 ## Specimens
 
-`docs` has seven specimen posters of 2160 × 2700 pixels, each after a series of On Kawara. They are drawn from the outlines of the font by `specimens/draw.mjs`, which needs two packages that the website doesn't:
+`public/specimens` has seven specimen posters, each after a series of On Kawara: 2160 × 2700 pixels as png, and half of that as webp for the about page. They are drawn from the outlines of the font by `specimens/draw.mjs`, which needs two packages that the website doesn't:
 
 ```
 npm i --no-save opentype.js playwright && npx playwright install chromium

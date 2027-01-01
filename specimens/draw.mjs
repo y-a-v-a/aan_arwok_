@@ -1,5 +1,5 @@
-// Draws the specimens into docs: npm i --no-save opentype.js playwright && node specimens/draw.mjs
-import { mkdir, readFile } from 'node:fs/promises';
+// Draws the specimens into public/specimens: npm i --no-save opentype.js playwright && node specimens/draw.mjs
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import opentype from 'opentype.js';
 import { chromium } from 'playwright';
 import { createPosters, W, H } from './posters.mjs';
@@ -41,7 +41,17 @@ function placeDots({ count, columns, pitch, x, y, letters, period, on, off, W, H
   );
 }
 
-await mkdir(new URL('docs/', root), { recursive: true });
+/** Runs in the page: half the size for on the website, as lossless webp. */
+async function shrink(png, width, height) {
+  const blob = await (await fetch(`data:image/png;base64,${png}`)).blob();
+  const image = await createImageBitmap(blob, { resizeWidth: width, resizeHeight: height, resizeQuality: 'high' });
+  const canvas = Object.assign(document.createElement('canvas'), { width, height });
+  canvas.getContext('2d').drawImage(image, 0, 0);
+  return canvas.toDataURL('image/webp', 1).split(',')[1];
+}
+
+const out = new URL('public/specimens/', root);
+await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
 await Promise.all(
   Object.entries(createPosters(font)).map(async ([name, poster], i) => {
@@ -49,7 +59,11 @@ await Promise.all(
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
     await page.setContent(`<!doctype html><style>${css}</style><body style="background:${bg}">${html}`);
     if (dots) await page.evaluate(placeDots, { ...dots, W, H });
-    await page.screenshot({ path: new URL(`docs/specimen-${i + 1}-${name}.png`, root).pathname });
+    const png = await page.screenshot();
+    const webp = await page.evaluate(`(${shrink})('${png.toString('base64')}', ${W}, ${H})`);
+    const file = `specimen-${i + 1}-${name}`;
+    await writeFile(new URL(`${file}.png`, out), png);
+    await writeFile(new URL(`${file}.webp`, out), webp, 'base64');
   })
 );
 await browser.close();

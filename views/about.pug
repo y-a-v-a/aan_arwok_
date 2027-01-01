@@ -3,6 +3,15 @@ extends layout
 block title
   | About - Aan Arwok
 
+mixin poster(file, title, text)
+  figure
+    a(href=`/specimens/specimen-${file}.png`)
+      img(src=`/specimens/specimen-${file}.webp` width='1080' height='1350' loading='lazy')&attributes(attributes)
+    figcaption
+      b= title
+      br
+      = text
+
 block content
   +room(rooms[0]).about
     +top('about')
@@ -58,4 +67,25 @@ block content
           |
           a(href='https://github.com/y-a-v-a/aan-arwok') Github
           | .
+
+  +room(wall).specimens(id='specimens')
+    .posters
+      .intro
+        h2 Specimens
+        p.lead Seven posters, drawn with the letters of the font. Each one is after a series of
+          |  On Kawara, and together they go from one morning to a million years.
+      +poster('1-got-up', 'I Got Up', 'Six snoozes, and then the I gets out of bed.')(
+        alt='I got up at 10.42 A.M. The letter I rises like the hand of a clock, in seven colors, past 9.48, 9.57, 10.06, 10.15, 10.24 and 10.33.')
+      +poster('2-went', 'I Went', 'The red line only walks where there is no letter.')(
+        alt='I went. Tilted lines of text, such as “to meet someone”, “to see a friend” and “to get lost”, form the blocks of a city. A red line walks around them and returns to where it started.')
+      +poster('3-met', 'I Met', 'Four names that meet in one row.')(
+        alt='The names Keiko, Samuel, Gwen and Ruth, set from top to bottom. Their third letters are white and say: I met.')
+      +poster('4-today', 'Hyper Today Series', 'Every accent of the font has a month.')(
+        alt='Thirteen date paintings in many colors and twelve languages, from Jan.4,2066 to 24 Des. 2066. The largest one says 6 Aŭg. 2066.')
+      +poster('5-alive', 'I Am Still Alive', 'The sentence is its own cardiogram.')(
+        alt='I am still alive, on one line. The second A shoots up to the top of the poster and the V drops down to the bottom, like a heartbeat.')
+      +poster('6-days', '29,771 Days', 'One period for every day he lived.')(
+        alt='29,771 days, in orange letters that are made of periods, in a field of 29,771 periods.')
+      +poster('7-million', 'One Million Years', 'Every line is ten times closer.')(
+        alt='999,999 BC, 99,999 BC, 9,999 BC, 999 BC, 99 BC and 9 BC below each other. Every year is larger and brighter than the one above it.')
     +bottom
