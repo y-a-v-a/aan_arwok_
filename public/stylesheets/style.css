@@ -308,9 +308,18 @@ a:hover {
 
 .specimen {
   max-width: none;
-  font-size: 17vw;
+  font-size: 16vw;
   line-height: 1.02;
   overflow-wrap: anywhere;
+}
+
+.specimen span {
+  display: block;
+}
+
+/* room for the accents */
+.specimen span:last-child {
+  margin-top: 0.14em;
 }
 
 /* About */
@@ -369,13 +378,7 @@ a:hover {
   }
 
   .specimen span {
-    display: block;
     white-space: nowrap;
-  }
-
-  /* room for the accents */
-  .specimen span:last-child {
-    margin-top: 0.14em;
   }
 
   .letters .cols {

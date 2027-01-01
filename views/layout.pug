@@ -30,6 +30,8 @@ html(lang='en')
   head
     meta(charset='utf-8')
     meta(name='viewport' content='width=device-width, initial-scale=1')
+    //- iOS Safari takes the digits of the font for a phone number and makes them a link
+    meta(name='format-detection' content='telephone=no')
     meta(name='description' content="Aan Arwok, an open source font face based on On Kawara's Today series")
     block color
       meta(name='theme-color' content=rooms[0].bg)
