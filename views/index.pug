@@ -1,20 +1,78 @@
 extends layout
 
+block color
+  meta(name='theme-color' content=entrance.bg)
+
 block content
-  .canvas
+  +room(entrance).entrance
     h1(id='today-series' contenteditable)
-  .meta
-    p 'Aan Arwok' font face is available now. This text is set in 'Aan Arwok' Regular,
-      |  an open source font face based on the paintings from the 'Today' series from On Kawara.
-    p
-      a(href="/about.html") about
+    a.scroll(href='#typeface')
+      | Scroll
+      svg(viewBox='0 0 24 32' aria-hidden='true')
+        path(d='M12 1v29M2 20l10 10 10-10')
+
+  +room(rooms[0]).typeface(id='typeface')
+    h2 Aan Arwok
+    .cols
+      .s7
+        p.lead 'Aan Arwok' font face is available now: an open source font face based on the
+          |  paintings from the 'Today' series from On Kawara.
+        p.buttons
+          a.button(href='#download') Download
+          a.button(href='/about.html') About
+      dl.facts.s5
+        div
+          dt Version
+          dd= fontVersion
+        div
+          dt Case
+          dd Upper case only, like the series. Lower case characters render their upper case equivalent.
+        div
+          dt Characters
+          dd Basic latin alphabet, numbers, Á, Ä, É, Û and Ŭ, dashes and punctuation marks.
+        div
+          dt Made up
+          dd H, Q, W and X. I was not able to find them in any painting.
+
+  //- A hundred years after the first painting of the Today series
+  - const impossibleDate = 'Jan.4,2066'
+  +room(wall).wall(id='impossible')
+    figure.hanging
+      .painting(style=`--fg: ${painting.fg}; --bg: ${painting.bg}` role='img' aria-label=`A date painting of ${impossibleDate}`)
+        span= impossibleDate
+      figcaption.plate
+        h2= impossibleDate
+        p Aan Arwok
+          br
+          | HTML and CSS on screen
+          br
+          | Not in the 'Today' series, 1966-2013
+        p On Kawara painted his first date on January 4, 1966. A painting had to be finished on the
+          |  day it shows, or it was destroyed. He died in 2014, so this one, a hundred years after
+          |  the first, is not possible.
+
+  +room(rooms[1]).characters(id='characters')
+    h2 Characters
+    p.specimen(aria-label='All characters of the font')
+      span ABCDEFGHIJKLM
       |
       |
-      a(href="/download.html") download
+      span NOPQRSTUVWXYZ
       |
       |
-      a(href="https://github.com/y-a-v-a/aan_arwok_" target="_blank") github
+      span 0123456789.,:;!?'-
       |
       |
-      a(href="https://www.instagram.com/aan_arwok_/" target="_blank") instagram
+      span ÁÄÉÛŬ
+
+  +room(rooms[2]).download(id='download')
+    h2
+      a(href=`/fonts/OnKawara-Regular-${fontVersion}.otf`) Download
+    p.lead Aan Arwok Regular #{fontVersion}, OpenType. The font and its source are available on
+      |
+      |
+      a(href='https://github.com/y-a-v-a/aan-arwok') Github
+      | .
+    +bottom
+
   script(type='module' src='/javascripts/main.js')

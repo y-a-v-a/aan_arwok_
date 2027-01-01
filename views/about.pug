@@ -4,44 +4,58 @@ block title
   | About - Aan Arwok
 
 block content
-  .canvas
+  +room(rooms[0]).about
+    +top('about')
     h1 About
-  .meta
-    p I can't recall the date that I came up with the idea of creating a font
-      |  out of On Kawara's Date Paintings. I vaguely remember that I learned about his work at the
-      |  end of the 90s, when I was in art school in Groningen, the Netherlands. Though a lot of
-      |  my fellow students could not appreciate this type of conceptual art, I fell in love with it.
-    p I cannot recall either when I have seen my first Date Painting, but in the past years I
-      |  have seen them in Washington DC, the Kroller-Muller Museum and many other museums.
-    p The idea of creating a font face based on the Today Series is a hommage to the works of On
-      |  Kawara in general and to the series in particular. I started creating the font face as a
-      |  journey into font creation. But it also drew me closer to how On Kawara formed his letters.
-    p I am still surprised about where he drew his inspiration from for certain letters and numbers.
-      |  Some are very specific, like the 5. The form is a bit dissonant with the other numbers,
-      |  0, 1, 2, 3, 4, 5, 6, 7, 8, 9.
-    p Also, the U is quite remarkable as it is relatively wide. The R is also a bit weird, it has a
-      |  big upper part with a somewhat short leg.
-    p I have been researching a lot of date paintings in order to find as much characters from the
-      |  alphabet as possible, but I was not able to find the H, Q, W and X characters. I have made
-      |  them up myself.
-    p Since the 'Today series' is only in upper case, I have decided to only support
-      |  upper case characters, and that all lower case characters just render its upper case
-      |  equivalent.
-    p Kerning all characters was a hell of a job, but it is practically done now. The font has the
-      |  basic latin alphabet, numbers, the accented letters Á, Ä, É, Û and Ŭ, dashes, and the
-      |  punctuation marks . , : ; ! ? and '.
-    p Join me on extending the amount of characters. The font and its source are available on
-      |
-      |
-      a(href='https://github.com/y-a-v-a/aan-arwok') Github
-      | .
-    p copyright 2018-2026
-      |
-      |
-      a(href='https://www.y-a-v-a.org') Y4V4 Vincent Bruijn
-      |
-      |
-      a(href='https://creativecommons.org/licenses/by-sa/4.0/') CCBYSA
-    p
-      br
-      a(href="/") back
+    .cols
+      .s7
+        p.lead I can't recall the date that I came up with the idea of creating a font
+          |  out of On Kawara's Date Paintings. I vaguely remember that I learned about his work at the
+          |  end of the 90s, when I was in art school in Groningen, the Netherlands. Though a lot of
+          |  my fellow students could not appreciate this type of conceptual art, I fell in love with it.
+      .s5
+        p I cannot recall either when I have seen my first Date Painting, but in the past years I
+          |  have seen them in Washington DC, the Kroller-Muller Museum and many other museums.
+        p The idea of creating a font face based on the Today Series is a hommage to the works of On
+          |  Kawara in general and to the series in particular. I started creating the font face as a
+          |  journey into font creation. But it also drew me closer to how On Kawara formed his letters.
+
+  +room(rooms[1]).letters
+    .cols
+      .glyphs.one.s7(aria-hidden='true') 5
+      .s5
+        p.lead I am still surprised about where he drew his inspiration from for certain letters and numbers.
+          |  Some are very specific, like the 5. The form is a bit dissonant with the other numbers,
+          |  0, 1, 2, 3, 4, 5, 6, 7, 8, 9.
+
+  +room(rooms[2]).letters
+    .cols
+      .glyphs.s7(aria-hidden='true') UR
+      .s5
+        p.lead Also, the U is quite remarkable as it is relatively wide. The R is also a bit weird, it has a
+          |  big upper part with a somewhat short leg.
+
+  +room(rooms[3]).letters
+    .cols
+      .glyphs.four.s7(aria-hidden='true') HQ#[br]WX
+      .s5
+        p.lead I have been researching a lot of date paintings in order to find as much characters from the
+          |  alphabet as possible, but I was not able to find the H, Q, W and X characters. I have made
+          |  them up myself.
+
+  +room(rooms[4]).letters
+    .cols
+      .glyphs.s7(aria-hidden='true') Aa
+      .s5
+        p.lead Since the 'Today series' is only in upper case, I have decided to only support
+          |  upper case characters, and that all lower case characters just render its upper case
+          |  equivalent.
+        p Kerning all characters was a hell of a job, but it is practically done now. The font has the
+          |  basic latin alphabet, numbers, the accented letters Á, Ä, É, Û and Ŭ, dashes, and the
+          |  punctuation marks . , : ; ! ? and '.
+        p Join me on extending the amount of characters. The font and its source are available on
+          |
+          |
+          a(href='https://github.com/y-a-v-a/aan-arwok') Github
+          | .
+    +bottom

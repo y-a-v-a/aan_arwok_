@@ -4,11 +4,9 @@ block title
   | Download - Aan Arwok
 
 block content
-  .canvas
+  +room(rooms[0]).download
+    +top('download')
     h1
       a(href=`/fonts/OnKawara-Regular-${fontVersion}.otf`) Download
-  .meta
-    p Download the On Kawara font via clicking 'Download'
-    p
-      br
-      a(href="/") back
+    p.lead Download the On Kawara font via clicking 'Download'
+    +bottom

@@ -1,10 +1,38 @@
+mixin room(theme)
+  section.room(style=`--fg: ${theme.fg}; --bg: ${theme.bg}`)&attributes(attributes)
+    block
+
+mixin links(current)
+  a(href='/about.html' aria-current=current === 'about' && 'page') About
+  a(href='/download.html' aria-current=current === 'download' && 'page') Download
+  a(href='https://github.com/y-a-v-a/aan_arwok_' target='_blank') Github
+  a(href='https://www.instagram.com/aan_arwok_/' target='_blank') Instagram
+
+mixin top(current)
+  nav.top(aria-label='Pages')
+    a.aan-arwok(href='/') Aan Arwok
+    +links(current)
+
+mixin bottom
+  footer.bottom
+    p copyright 2018-2026
+      |
+      |
+      a(href='https://www.y-a-v-a.org') Y4V4 Vincent Bruijn
+      |
+      |
+      a(href='https://creativecommons.org/licenses/by-sa/4.0/') CCBYSA
+    nav(aria-label='Links')
+      +links
+
 doctype html
 html(lang='en')
   head
     meta(charset='utf-8')
     meta(name='viewport' content='width=device-width, initial-scale=1')
     meta(name='description' content="Aan Arwok, an open source font face based on On Kawara's Today series")
-    meta(name='theme-color' content=theme.bg)
+    block color
+      meta(name='theme-color' content=rooms[0].bg)
     title
       block title
         | Aan Arwok
@@ -14,7 +42,6 @@ html(lang='en')
         src: url("/fonts/OnKawara-Regular-#{fontVersion}.otf") format("opentype");
         font-display: swap;
       }
-      :root { --fg: #{theme.fg}; --bg: #{theme.bg}; }
     link(rel='stylesheet' href='/stylesheets/style.css')
   body
     block content

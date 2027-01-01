@@ -10,7 +10,7 @@ I can't recall the first time I had an encounter with an Today series painting f
 - `npm run build` renders `views` and copies `public` into `dist`
 - `npm run fetch` updates the font to the [latest release](https://github.com/y-a-v-a/aan-arwok/releases/latest)
 
-Every page gets a random color theme from `themes.mjs` at build time.
+Every page is a stack of window high sections. Their colors are drawn at random from `themes.mjs` at build time, and all of them are sampled from Date Paintings, also the white of the museum wall. The date of the painting on that wall is set in `views/index.pug`.
 
 ## License
 
