@@ -33,8 +33,7 @@ html(lang='en')
     //- iOS Safari takes the digits of the font for a phone number and makes them a link
     meta(name='format-detection' content='telephone=no')
     meta(name='description' content="Aan Arwok, an open source font face based on On Kawara's Today series")
-    block color
-      meta(name='theme-color' content=rooms[0].bg)
+    meta(name='theme-color' content=barColor)
     title
       block title
         | Aan Arwok
@@ -45,5 +44,7 @@ html(lang='en')
         font-display: swap;
       }
     link(rel='stylesheet' href='/stylesheets/style.css')
-  body
+    script(type='module' src='/javascripts/bars.js')
+  //- iOS Safari colors the top and bottom of the screen with this background
+  body(style=`background-color: ${barColor}`)
     block content
