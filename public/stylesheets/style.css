@@ -16,6 +16,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* a link to a section stays in place when the font arrives */
+  overflow-anchor: none;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -349,6 +351,66 @@ a:hover {
 
 .glyphs.four {
   font-size: 44vw;
+}
+
+/* About: the posters hang on the white of the museum wall */
+
+.posters {
+  display: grid;
+  gap: clamp(32px, 3.4vw, 56px) clamp(20px, 2.8vw, 44px);
+}
+
+.posters h2 {
+  margin-bottom: 0.3em;
+  font-size: 19vw;
+}
+
+.posters a {
+  display: block;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 8px 18px rgb(0 0 0 / 0.16);
+}
+
+.posters img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.posters figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+@media (min-width: 600px) {
+  .posters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .posters .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .posters h2 {
+    font-size: 9vw;
+  }
+}
+
+@media (min-width: 1000px) {
+  .posters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .posters .intro {
+    grid-column: span 2;
+  }
+
+  .posters h2 {
+    font-size: 12vw;
+  }
 }
 
 @media (max-width: 859px) {
